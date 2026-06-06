@@ -1,0 +1,133 @@
+.tamcat-content {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+.tamcat-content h1 {
+  text-align: center;
+  color: #2d3436;
+  margin-bottom: 25px;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.tamcat-banner img {
+  width: 60%;
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tamcat-process {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 10px;
+}
+
+.tamcat-process h3 {
+  color: #5f3dc4;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.tamcat-process ol {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.tamcat-process li {
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.tamcat-reason {
+  margin-top: 30px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+
+.tamcat-reason h2 {
+  color: #5f3dc4;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.reason-item {
+  margin-top: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed #ddd;
+}
+
+.reason-item h4 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.tamcat-footer {
+  margin-top: 30px;
+  padding: 20px;
+  background: #fdf6ff;
+  border-radius: 10px;
+  border-left: 5px solid #5f3dc4;
+}
+
+.tamcat-footer h3 {
+  color: #5f3dc4;
+  margin-top: 0;
+}
+
+.tamcat-footer ul {
+  list-style: square;
+  padding-left: 20px;
+  margin-top: 15px;
+}
+
+.tamcat-footer li {
+  margin-bottom: 5px;
+}
+
+.tamcat-reason,
+.reason-item,
+.tamcat-footer {
+  text-align: left;
+}
+
+@media (max-width: 576px) {
+  .tamcat-content {
+    padding: 10px;
+  }
+  
+  .tamcat-content h1 {
+    font-size: 22px;
+  }
+  
+  .tamcat-banner img {
+    width: 95%; 
+    margin: 15px auto;
+    display: block;
+  }
+
+  .tamcat-process h3,
+  .tamcat-reason h2,
+  .tamcat-footer h3 {
+    font-size: 18px;
+  }
+
+  .tamcat-process li,
+  .tamcat-footer li,
+  .tamcat-reason p {
+    font-size: 14px;
+  }
+
+  .reason-item h4 {
+    font-size: 16px;
+  }
+}

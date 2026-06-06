@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý người dùng</title>
+
+    <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <img src="/public/Logo.png" alt="Pet Care Logo" class="brand-logo">
+            <div class="brand-title">
+                <span class="brand-sub">Admin Dashboard</span>
+            </div>
+        </div>
+
+        <ul class="menu">
+            <li>
+                <a href="/admin">Bảng điều khiển</a>
+            </li>
+
+            <li class="active">
+                <a href="/admin/users">Người dùng</a>
+            </li>
+
+            <li>
+                <a href="/admin/bookings">Lịch đặt</a>
+            </li>
+
+            <li>
+                <a href="/admin/contacts">Liên hệ</a>
+            </li>
+
+            <li>
+                <a href="/admin/logout">Đăng xuất</a>
+            </li>
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>Quản lý người dùng</h2>
+                <p class="page-subtitle">Điều phối thành viên, xem thông tin và xóa tài khoản khi cần.</p>
+            </div>
+
+            <div class="admin-user">
+                Xin chào,
+                <strong><%= user ? user.username : 'Khách' %></strong>
+            </div>
+            <div class="top-actions">
+                <a href="/admin/users/create" class="btn btn-primary">Thêm người dùng</a>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>Thống kê người dùng</h3>
+            <p>Quản lý danh sách thành viên và kiểm tra nhanh số lượng tài khoản admin, khách hàng trong hệ thống.</p>
+        </div>
+
+        <div class="table-container">
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên đăng nhập</th>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th>Ngày tạo</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <% if(users.length > 0) { %>
+                    <% let adminCount = 0; %>
+                    <% users.forEach(item => { if(item.role === 'admin') { adminCount++; } }) %>
+                    <% users.forEach(item => { %>
+                    <tr>
+                        <td data-label="ID"><%= item.id %></td>
+                        <td data-label="Tên đăng nhập"><strong><%= item.username %></strong></td>
+                        <td data-label="Email"><%= item.email %></td>
+                        <td data-label="Vai trò">
+                            <% if(item.role === 'admin') { %>
+                                <span class="badge badge-info">Admin</span>
+                            <% } else { %>
+                                <span class="badge badge-success">Khách</span>
+                            <% } %>
+                        </td>
+                        <td data-label="Ngày tạo"><%= item.created_at %></td>
+                        <td data-label="Thao tác">
+                            <a href="/admin/users/edit/<%= item.id %>" class="btn btn-secondary">Sửa</a>
+                            <a href="/admin/users/delete/<%= item.id %>" class="btn btn-danger" onclick="return confirm('Xóa người dùng này?')">Xóa</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="6" class="text-center">Chưa có người dùng nào</td>
+                    </tr>
+                <% } %>
+                </tbody>
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

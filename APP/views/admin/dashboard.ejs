@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng điều khiển - Pet Care Admin</title>
+    <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/public/Logo.png" alt="Pet Care Logo" class="brand-logo">
+            <div class="brand-title">
+                <span class="brand-sub">Admin Dashboard</span>
+            </div>
+        </div>
+
+        <ul class="menu">
+            <li class="active"><a href="/admin">Bảng điều khiển</a></li>
+            <li><a href="/admin/users">Người dùng</a></li>
+            <li><a href="/admin/bookings">Lịch đặt</a></li>
+            <li><a href="/admin/contacts">Liên hệ</a></li>
+            <li><a href="/admin/logout">Đăng xuất</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="topbar">
+            <div>
+                <h2>Bảng điều khiển</h2>
+                <p class="page-subtitle">Chào mừng bạn quay lại, quản lý mọi hoạt động tại đây.</p>
+            </div>
+            <div class="admin-user">
+                Xin chào, 
+                <strong><%= (user && user.username) ? user.username : 'Khách' %></strong>
+            </div>
+        </div>
+
+        <!-- Cards (Liên kết nhanh) -->
+        <div class="cards">
+            <a href="/admin/users" class="card">
+                <div class="card-title">Người dùng</div>
+                <div class="card-value"><p><%= totalUsers %></p></div>
+            </a>
+            <a href="/admin/bookings" class="card">
+                <div class="card-title">Lịch đặt</div>
+                <div class="card-value"><p><%= totalBookings %></p></div>
+            </a>
+            <a href="/admin/contacts" class="card">
+                <div class="card-title">Liên hệ</div>
+                <div class="card-value"><%= totalContacts %></div>
+            </a>
+        </div>
+
+        <!-- Bảng hoạt động gần đây -->
+        <div class="table-container" style="margin-top: 30px;">
+            <div class="topbar" style="margin-bottom: 20px;">
+                <h3>Hoạt động gần đây</h3>
+                <a href="/admin/bookings" class="btn-view-all">Xem tất cả <span>&rarr;</span></a>
+            </div>
+            
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Khách hàng</th>
+                        <th>Dịch vụ</th>
+                        <th>Nội dung</th>
+                        <th>Ngày đặt</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if(typeof recentBookings !== 'undefined' && recentBookings.length > 0) { %>
+                        <% recentBookings.forEach(item => { %>
+                            <tr>
+                                <td data-label="Khách hàng"><%= item.name %></td>
+                                <td data-label="Dịch vụ"><%= item.service %></td>
+                                <td data-label="Nội dung"><%= item.note || '-' %></td>
+                                <td data-label="Ngày đặt"><%= item.booking_date %></td>
+                                <td data-label="Trạng thái">
+                                    <span class="badge <%= item.status === 'Đã duyệt' ? 'badge-success' : 'badge-warning' %>">
+                                        <%= item.status %>
+                                    </span>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--text-muted);">Chưa có hoạt động nào gần đây</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

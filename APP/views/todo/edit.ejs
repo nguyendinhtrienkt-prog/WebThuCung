@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Todo</title>
+</head>
+<body>
+
+    <h1>Edit Todo</h1>
+
+    <% if(status == 'success') { %>
+        <p style="color:green;">Update success!</p>
+    <% } %>
+
+    <% if(status == 'error') { %>
+        <p style="color:red;">Update failed!</p>
+    <% } %>
+
+    <form action="/todo/<%= todo.id %>?_method=PUT" method="POST">
+
+        <p>Title</p>
+        <input 
+            type="text" 
+            name="title"
+            value="<%= todo.title %>"
+        >
+
+        <p>Description</p>
+        <input 
+            type="text" 
+            name="description"
+            value="<%= todo.description %>"
+        >
+
+        <p>
+            <input 
+                type="checkbox" 
+                name="published"
+
+                <% if(todo.published) { %>
+                    checked
+                <% } %>
+            >
+            Published
+        </p>
+
+        <br>
+
+        <button type="submit">
+            Update
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/todo">Back to list</a>
+
+</body>
+</html>

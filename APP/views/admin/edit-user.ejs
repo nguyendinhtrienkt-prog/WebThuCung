@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sửa người dùng</title>
+    <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="/public/Logo.png" alt="Pet Care Logo" class="brand-logo">
+            <div class="brand-title">
+                <span class="brand-sub">Admin Dashboard</span>
+            </div>
+        </div>
+
+        <ul class="menu">
+            <li>
+                <a href="/admin">Bảng điều khiển</a>
+            </li>
+            <li>
+                <a href="/admin/users">Người dùng</a>
+            </li>
+            <li>
+                <a href="/admin/bookings">Lịch đặt</a>
+            </li>
+            <li>
+                <a href="/admin/contacts">Liên hệ</a>
+            </li>
+            <li>
+                <a href="/admin/logout">Đăng xuất</a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>Sửa người dùng</h2>
+                <p class="page-subtitle">Cập nhật thông tin tài khoản và quyền truy cập.</p>
+            </div>
+            <div class="admin-user">
+                Xin chào,
+                <strong><%= user ? user.username : 'Khách' %></strong>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>Thông tin người dùng</h3>
+            <p>Điền các thông tin cần thiết và nhấn Lưu để cập nhật.</p>
+        </div>
+
+        <div class="table-container">
+            <form action="/admin/users/edit/<%= userData.id %>" method="POST" class="admin-form">
+                <div class="form-group">
+                    <label for="username">Tên đăng nhập</label>
+                    <input id="username" name="username" type="text" value="<%= userData.username %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" value="<%= userData.email %>" required>
+                </div>
+                <div class="form-group">
+                    <label for="role">Vai trò</label>
+                    <select id="role" name="role" required>
+                        <option value="admin" <%= userData.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                        <option value="customer" <%= userData.role === 'customer' ? 'selected' : '' %>>Khách</option>
+                        <option value="user" <%= userData.role === 'user' ? 'selected' : '' %>>Người dùng</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                    <a href="/admin/users" class="btn btn-secondary">Hủy</a>
+                </div>
+            </form>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

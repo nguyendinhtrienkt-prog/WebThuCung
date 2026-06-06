@@ -1,0 +1,135 @@
+/* --- BANNER CHUNG CHO MỌI TRANG --- */
+.common-banner {
+  background-color: #f3f0ff;
+  opacity: 0.95;
+  margin: 0 auto 40px auto;
+  width: 100%;
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.common-banner-content {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  z-index: 2;
+  gap: 16px;
+}
+
+.common-banner-content h1 {
+  font-size: 36px;
+  color: #0c2340;
+  margin: 0 0 12px 0;
+  font-weight: 700;
+}
+
+/* --- BREADCRUMB --- */
+.common-breadcrumb {
+  font-size: 14px;
+  color: rgb(95, 61, 196);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  /* CÁC DÒNG QUAN TRỌNG ĐỂ KHÔNG XUỐNG DÒNG */
+  flex-wrap: nowrap;     /* Ép tất cả nằm trên 1 hàng */
+  white-space: nowrap;   /* Ép chữ không được ngắt quãng */
+  overflow-x: auto;      /* Nếu quá dài, sẽ cuộn ngang thay vì xuống dòng */
+  max-width: 100%;       /* Đảm bảo không vượt quá khung chứa */
+}
+
+.common-breadcrumb a, 
+.common-breadcrumb .active, 
+.common-breadcrumb span {
+  white-space: nowrap; 
+}
+
+.common-breadcrumb a {
+  text-decoration: none;
+  color: #6c757d;
+}
+
+.common-breadcrumb a:hover {
+  color: rgb(95, 61, 196);
+  text-decoration: none;
+}
+
+/* --- ẢNH BANNER --- */
+.common-banner-img {
+  width: 220px;
+  height: auto;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.common-banner-img img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0%;
+  border: none;
+  box-shadow: none;
+}
+
+.breadcrumb-container {
+  display: flex;
+  flex-wrap: nowrap; /* Ép không cho xuống dòng */
+  align-items: center;
+  overflow-x: auto;   /* Nếu quá dài trên mobile, sẽ có thanh cuộn ngang thay vì xuống dòng */
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  white-space: nowrap; /* Không cho chữ trong từng mục bị ngắt dòng */
+}
+
+/* --- PHẦN 4: RESPONSIVE DI ĐỘNG (GIỐNG TRANG LIÊN HỆ) --- */
+@media (max-width: 768px) {
+  .common-banner {
+    padding: 30px 24px;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .common-banner-img {
+    display: none; /* Ẩn ảnh banner trên di động */
+  }
+
+  .common-banner-content {
+    align-items: flex-start;
+    text-align: left;
+    padding: 0;
+  }
+
+  .common-banner-content h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 576px) {
+  .common-breadcrumb {
+    font-size: 13px;          /* Giảm size chữ vừa phải */
+    flex-wrap: wrap;          /* BẬT chế độ xuống dòng */
+    gap: 2px 4px;             /* Khoảng cách giữa các mục */
+    padding: 10px 0;
+    line-height: 1.4;         /* Khoảng cách giữa các dòng */
+  }
+
+  /* Ép chữ các mục con tự xuống dòng */
+  .common-breadcrumb a, 
+  .common-breadcrumb .active,
+  .common-breadcrumb span {
+    white-space: normal;      /* Cho phép xuống dòng */
+    display: inline-block;
+  }
+}

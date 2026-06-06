@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý lịch đặt</title>
+
+    <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <img src="/public/Logo.png" alt="Pet Care Logo" class="brand-logo">
+            <div class="brand-title">
+                <span class="brand-sub">Admin Dashboard</span>
+            </div>
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <a href="/admin">Bảng điều khiển</a>
+            </li>
+
+            <li>
+                <a href="/admin/users">Người dùng</a>
+            </li>
+
+            <li class="active">
+                <a href="/admin/bookings">Lịch đặt</a>
+            </li>
+
+            <li>
+                <a href="/admin/contacts">Liên hệ</a>
+            </li>
+
+            <li>
+                <a href="/admin/logout">Đăng xuất</a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h2>Quản lý lịch đặt dịch vụ</h2>
+                <p class="page-subtitle">Xem nhanh và xử lý trạng thái đặt lịch của khách hàng.</p>
+            </div>
+
+            <div class="admin-user">
+                Xin chào,
+                <strong><%= (user && user.username) ? user.username : 'Khách' %></strong>
+            </div>
+
+        </div>
+
+        <div class="info-panel">
+            <h3>Chú ý quản lý</h3>
+            <p>Chọn trạng thái phù hợp cho mỗi lịch đặt. Giữ thông tin khách hàng chính xác để dịch vụ thú cưng được phục vụ kịp thời.</p>
+        </div>
+
+        <div class="table-container">
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Khách hàng</th>
+                        <th>Dịch vụ</th>
+                        <th>Nội dung</th>
+                        <th>SĐT</th>
+                        <th>Email</th>
+                        <th>Ngày đặt</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if(bookings.length > 0){ %>
+                        <% bookings.forEach(item => { %>
+                        <tr>
+                            <td><%= item.id %></td>
+                            <td><strong><%= item.name %></strong></td>
+                            
+                            <td><%= item.service %></td> 
+                            
+                            <td><%= item.note || '-' %></td> 
+
+                            <td><%= item.phone %></td>
+                            <td><%= item.email %></td>
+                            <td><%= item.booking_date %></td>
+
+                        <td>
+
+                            <% if(item.status === "Đã duyệt"){ %>
+
+                                <span class="badge badge-success">
+                                    Đã duyệt
+                                </span>
+
+                            <% } else if(item.status === "Đã hủy"){ %>
+
+                                <span class="badge badge-danger">
+                                    Đã hủy
+                                </span>
+
+                            <% } else { %>
+
+                                <span class="badge badge-warning">
+                                    Chờ duyệt
+                                </span>
+
+                            <% } %>
+
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <a
+                                    href="/admin/bookings/approve/<%= item.id %>"
+                                    class="btn btn-success"
+                                >
+                                    Duyệt
+                                </a>
+
+                                <a
+                                    href="/admin/bookings/cancel/<%= item.id %>"
+                                    class="btn btn-warning"
+                                >
+                                    Hủy
+                                </a>
+
+                                <a
+                                    href="/admin/bookings/delete/<%= item.id %>"
+                                    class="btn btn-danger"
+                                    onclick="return confirm('Xóa lịch đặt này?')"
+                                >
+                                    Xóa
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <% }) %>
+
+                <% } else { %>
+
+                    <tr>
+
+                        <td colspan="8" class="text-center">
+                            Chưa có lịch đặt nào
+                        </td>
+
+                    </tr>
+
+                <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

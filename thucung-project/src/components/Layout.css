@@ -1,0 +1,875 @@
+/* =================================================== */
+/* --- KHUNG CHA & CẤU TRÚC CHUNG --- */
+/* =================================================== */
+.layout-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1;
+}
+
+body, #root, .app-container {
+  padding-top: 0 !important;
+}
+
+/* =================================================== */
+/* --- GIẢI PHÁP TRIỆT TIÊU LỖI GIẬT: HỘP GIỮ CHỖ --- */
+/* =================================================== */
+/* Cố định chiều cao của khu vực header là 70px. 
+   Khi cuộn chuột, thanh menu bên trong thoải mái chuyển sang fixed mà không sợ đẩy nội dung bên dưới lên */
+header {
+  height: 70px; /* Bằng đúng chiều cao của thanh menu */
+  width: 100%;
+  position: relative;
+  z-index: 9999;
+}
+
+/* =================================================== */
+/* --- TRẠNG THÁI MENU BÌNH THƯỜNG (BÊN TRONG HỘP) --- */
+/* =================================================== */
+header nav {
+  width: 100%;
+  height: 100%;
+  background-color: #eaeff3 !important; /* <<< SỬA TẠI ĐÂY: Ép màu xám xanh khi ở trên đầu trang */
+  transition: background-color 0.2s ease-in-out; /* Tạo hiệu ứng đổi màu mượt */
+}
+
+.navbar-ul {
+  background-color: #eaeff3 !important; /* Đổi thành trong suốt để lộ màu xám xanh của nav */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  padding: 0 20px;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =================================================== */
+/* --- TRẠNG THÁI STICKY: MƯỢT MÀ KHÔNG GIẬT --- */
+/* =================================================== */
+/* Khi cuộn xuống, chỉ ghim cứng phần nav bên trong, hộp header cha vẫn đứng im giữ chỗ */
+header.sticky nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 70px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
+  background-color: #ffffff !important;
+  
+  /* Hiệu ứng fadeIn nhẹ nhàng, mướt mắt */
+  animation: headerFadeIn 0.2s ease-in-out forwards;
+}
+
+@keyframes headerFadeIn {
+  from {
+    opacity: 0.8;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================================== */
+/* --- CÁC THÀNH PHẦN TRÊN NAVBAR (DESKTOP) --- */
+/* =================================================== */
+.logo-item {
+  height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  width: 200px;
+  height: auto;
+  object-fit: contain;
+}
+
+.menu-desktop {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  list-style: none;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-left: 15px;
+}
+
+.search-input {
+  padding: 8px 5px 8px 5px;
+  border: 1px solid #5f3dc4;
+  border-radius: 25px;
+  outline: none;
+  width: 90px;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  width: 120px;
+  border-color: #5f3dc4;
+}
+
+.search-icon-btn {
+  position: absolute;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="%235f3dc4" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.2s;
+}
+
+.search-icon-btn:hover {
+  transform: scale(1.2); /* Hiệu ứng phóng to nhẹ khi di chuột vào */
+}
+
+.menu-desktop li {
+  list-style: none;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.menu-desktop li a {
+  display: flex !important;
+  align-items: center !important;
+  height: 30px !important; /* Chiều cao cố định cho khung nền */
+  padding: 6px 14px !important; /* Padding đồng nhất */
+  text-decoration: none;
+  color: #5f3dc4 !important;
+  font-size: 15.5px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s;
+}
+
+.menu-desktop li a.active {
+  color: #ffffff !important; /* Đổi thành MÀU TRẮNG để nổi trên nền gradient */
+}
+
+.hamburger-btn {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #5f3dc4;
+  user-select: none;
+}
+
+.btn-datlich {
+  background: linear-gradient(45deg, #ff922b, #ff4757);
+  color: white !important;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer !important;
+  position: relative;
+  z-index: 10000; /* Nâng cao hơn header */
+}
+
+/* --- KHU VỰC AVATAR (DESKTOP) --- */
+.avatar-container {
+  position: relative;
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #845ef7;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.avatar-dropdown {
+  position: absolute;
+  right: 0;
+  top: 45px;
+  background: white;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  border-radius: 8px;
+  width: 170px;
+  z-index: 100;
+}
+
+.avatar-dropdown-user {
+  padding: 12px 16px;
+  font-weight: bold;
+  color: #5f3dc4;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.avatar-dropdown-item {
+  padding: 10px 16px;
+  color: #495057;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.avatar-dropdown-item:hover {
+  background-color: #f1f3f5;
+  color: #845ef7;
+}
+
+.avatar-dropdown-logout {
+  padding: 12px 16px;
+  color: #ff6b6b;
+  cursor: pointer;
+  font-weight: bold;
+  border-top: 1px solid #f1f3f5;
+  transition: all 0.1s ease;
+}
+
+.avatar-dropdown-logout:hover {
+  background-color: #fff5f5;
+}
+
+/* =================================================== */
+/* --- MENU MOBILE (MẶC ĐỊNH PHẢI ẨN ĐI TRÊN PC) --- */
+/* =================================================== */
+.menu-mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 100000; 
+  display: none; 
+}
+
+.menu-mobile-dropdown {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  height: 100vh;
+  width: 280px; 
+  background-color: #ffffff;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+  padding: 25px 20px;
+  display: none; 
+  flex-direction: column;
+  gap: 20px;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+.menu-mobile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f1f3f5;
+  margin-bottom: 5px;
+}
+
+.menu-mobile-logo img {
+  height: 60px;
+  object-fit: contain;
+}
+
+.menu-mobile-close {
+  font-size: 22px;
+  cursor: pointer;
+  color: #5f3dc4;
+  padding: 5px;
+  user-select: none;
+}
+
+.menu-mobile {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.menu-mobile li {
+  list-style: none !important;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.menu-mobile li a {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.menu-mobile li:has(.btn-datlich) {
+  border-bottom: none !important;
+}
+
+.menu-mobile-dropdown .btn-datlich {
+  text-align: center;
+  padding: 10px;
+  display: block;
+}
+
+.mobile-user-box {
+  margin-top: 0px; 
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  overflow: hidden; 
+}
+
+.mobile-user-box div:first-child {
+  padding: 12px 16px;
+  font-weight: bold;
+  color: #5f3dc4;
+  border-bottom: 1px solid #f1f3f5;
+  cursor: default;
+  text-align: center; 
+}
+
+.mobile-user-box div:not(:first-child):not(:last-child) {
+  padding: 10px 16px;
+  color: #495057;
+  font-size: 14.5px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.1s ease;
+}
+
+.mobile-user-box div:not(:first-child):not(:last-child):hover {
+  background-color: #f1f3f5;
+  color: #845ef7;
+}
+
+.mobile-user-box div:last-child {
+  padding: 12px 16px;
+  color: #ff6b6b; 
+  cursor: pointer;
+  font-weight: bold;
+  text-align: center;
+  border-top: 1px solid #f1f3f5;
+  transition: all 0.1s ease;
+}
+
+.mobile-user-box div:last-child:hover {
+  background-color: #fff5f5; 
+}
+
+/* =================================================== */
+/* --- FOOTER PHẦN CUỐI TRANG --- */
+/* --- FOOTER ĐÃ CHỈNH SỬA --- */
+.site-footer {
+  background-color: #fdf6f7; /* Màu nền nhẹ nhàng giống mẫu */
+  border-top: 1px solid #fee2e2;
+  color: #495057;
+  padding: 40px 0 20px 0;
+  margin-top: auto;
+  font-size: 14px;
+}
+
+/* 1. Phần Logo trên cùng */
+.footer-logo-section {
+  text-align: center; /* Đã đổi sang left */
+  max-width: 500px;
+  margin: 0 auto 40px auto;
+  padding: 0 20px;
+}
+
+.footer-contact-highlight {
+  margin-top: 15px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.contact-title {
+  color: #d63384; /* Màu hồng chủ đạo */
+  font-size: 16px;
+  margin: 0 0 5px 0;
+  text-transform: uppercase;
+}
+
+.hotline-flash {
+  font-size: 40px;
+  font-weight: 700;
+  color: #5f3dc4;
+  animation: blink 1.5s infinite;
+  margin-bottom: 5px;
+}
+
+.hotline-flash span {
+  color: #d63384;
+}
+
+.opening-hours {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.footer-logo-section .footer-logo {
+  height: 70px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+/* 2. Phần 3 cột nội dung ở giữa */
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto; /* Căn giữa khung container */
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Căn giữa theo chiều ngang trong cột */
+  text-align: center;  /* Căn giữa chữ trong cột */
+}
+
+.footer-column h3 {
+  color: #d63384;
+  font-size: 16px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: left; /* Ép tiêu đề căn trái */
+}
+
+.footer-column h3,
+.footer-column p, 
+.footer-column ul {
+  text-align: left;
+  width: 100%;
+  max-width: 250px;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+  text-decoration: none;
+  color: #666;
+  transition: color 0.3s;
+  text-align: left;
+}
+
+.footer-column ul li a:hover {
+  color: #d63384;
+}
+
+/* 3. Phần Bản đồ dưới cùng */
+.footer-map-section {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.footer-map-section h3 {
+  text-align: left;
+  color: #d63384;
+  margin-bottom: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.map-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px; /* Bo góc mềm mại */
+  border: 4px solid #fff; /* Tạo viền trắng bao quanh */
+  box-shadow: 0 10px 25px rgba(214, 51, 132, 0.15); /* Đổ bóng hồng nhẹ */
+  transition: transform 0.3s ease;
+}
+
+.map-wrapper:hover {
+  transform: translateY(-5px); /* Hiệu ứng nhấp nhô nhẹ khi di chuột vào */
+}
+
+.footer-map-section iframe {
+  display: block;
+  filter: saturate(0.9) contrast(1.1); /* Chỉnh màu map nhẹ nhàng, không bị quá chói */
+}
+
+/* Phần bản quyền */
+.footer-bottom {
+  text-align: left; /* Đã đổi sang left */
+  max-width: 1100px;
+  margin: 20px auto 0 auto;
+  padding: 0 20px;
+  color: #999;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .footer-logo-section, .footer-container, .footer-bottom {
+    text-align: center;
+  }
+}
+@media (max-width: 768px) {
+  header {
+    height: 70px; /* Thống nhất chiều cao giữ chỗ trên Mobile */
+  }
+
+  .menu-desktop {
+    display: none !important; 
+  }
+  
+  .hamburger-btn {
+    display: block !important; 
+  }
+
+  .menu-mobile-overlay {
+    display: block !important;
+  }
+  
+  .menu-mobile-dropdown {
+    display: flex !important;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr; 
+    gap: 25px;
+    text-align: left;
+  }
+
+  .brand-column, 
+  .footer-column ul {
+    align-items: flex-start;
+  }
+  
+  .footer-bottom {
+    text-align: left;
+  }
+}
+
+/* --- 2. MÀN HÌNH MÁY TÍNH LỚN (DESKTOP) --- */
+@media (min-width: 769px) {
+  .menu-desktop {
+    display: flex !important;
+  }
+
+  .hamburger-btn {
+    display: none !important;
+  }
+
+  .menu-mobile-overlay,
+  .menu-mobile-dropdown {
+    display: none !important;
+  }
+}
+
+/* =================================================== */
+/* --- XỬ LÝ TRIỆT TIÊU TOÀN BỘ ĐỘ GIẬT NỘI DUNG --- */
+/* =================================================== */
+/* Vì thẻ 'header' giờ đây đóng vai trò là khung giữ vị trí (độ cao cố định 70px),
+   thẻ 'main' phía sau luôn ở luồng tự nhiên và KHÔNG BỊ PHỤ THUỘC vào .sticky nữa. 
+   Đoạn CSS này giữ trang luôn mượt, xóa bỏ hoàn toàn hiện tượng nảy trang. */
+main {
+  padding-top: 0 !important;
+  transition: none !important;
+}
+
+/* =================================================== */
+/* --- MENU CON (DROPDOWN) CHO DESKTOP --- */
+/* =================================================== */
+.menu-item-dropdown {
+  position: relative;
+  list-style: none;
+  height: 70px; /* Cố định chiều cao để không bị mất hover */
+  display: flex;
+  align-items: center;
+}
+
+/* CHỈNH CĂN GIỮA DỌC CHO CHỮ "DỊCH VỤ" TRÊN DESKTOP */
+.menu-item-dropdown > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important; /* Căn giữa ngang nếu cần */
+  height: 70px !important;            /* QUAN TRỌNG: Phải bằng chiều cao header */
+  padding: 0 14px !important;
+  text-decoration: none;
+  color: #5f3dc4 !important;
+  font-size: 15.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+.submenu-desktop {
+  display: none;
+  position: absolute;
+  top: 60px; /* Menu con nằm ngay dưới header */
+  left: 0;
+  background: white;
+  min-width: 190px;
+  padding: 5px 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  z-index: 9999 !important;
+  border: 1px solid #f1f3f5;
+}
+
+.menu-item-dropdown:hover .submenu-desktop { display: block; }
+
+.submenu-desktop:hover {
+  display: block !important;
+}
+
+.submenu-desktop li a {
+  display: block !important;
+  padding: 10px 20px !important;
+  font-size: 14px !important;
+  color: #495057 !important; /* Màu chữ xám đậm */
+  text-decoration: none !important;
+  font-weight: 500 !important;
+}
+
+.submenu-desktop li a:hover {
+  background-color: #f8f9fa;
+  color: #5f3dc4 !important;
+}
+
+.submenu-desktop li a.active {
+  background: #e9ecef !important;
+  color: #5f3dc4 !important;
+  font-weight: 700 !important;
+}
+
+/* Đảm bảo menu cha có vị trí tương đối */
+.submenu-desktop .has-submenu {
+  position: relative; /* Giúp menu con căn cứ vào đây */
+}
+
+/* Ẩn menu con ban đầu */
+.nested-submenu {
+  display: none;
+  position: absolute;
+  top: -5px;           /* Căn đỉnh bằng với menu cha */
+  left: 100%;       /* Đẩy toàn bộ menu con sang bên phải menu cha */
+  width: 200px;     /* Độ rộng tùy chỉnh */
+  background: white;
+  box-shadow: 2px 2px 15px rgba(0,0,0,0.2);
+  padding: 5px 0;
+}
+
+/* Hiển thị menu con khi di chuột vào menu cha */
+.submenu-desktop .has-submenu:hover > .nested-submenu {
+  display: block;
+}
+
+/* =================================================== */
+/* --- ĐIỀU CHỈNH CHO MENU MOBILE --- */
+/* =================================================== */
+/* PHẦN NÀY QUAN TRỌNG ĐỂ HẾT LỖI THANH CUỘN ĐÔI */
+.menu-mobile-dropdown {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 280px !important;
+  background-color: #ffffff !important;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1) !important;
+  padding: 25px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+  z-index: 100001 !important;
+  height: 100vh !important;       /* Ép đúng chiều cao màn hình */
+  overflow-y: auto !important;    /* Chỉ cuộn trong menu */
+}
+
+.submenu-mobile {
+  list-style: none;
+  padding: 5px 0; /* Giảm padding cho gọn */
+  margin-top: 5px;
+  background: #ffffff !important; /* Ép nền trắng sạch */
+  border: 1px solid #f1f3f5;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Đổ bóng nhẹ */
+}
+
+.submenu-mobile li:last-child {
+  border-bottom: none !important;
+}
+
+.submenu-mobile li a {
+  font-size: 14px !important;
+  color: #495057 !important; /* Chữ màu xám đậm (dễ đọc) */
+  font-weight: 500 !important;
+  padding: 10px 20px !important; /* Padding giống Desktop */
+  display: block;
+  transition: all 0.2s;
+  text-decoration: none !important;
+}
+
+.submenu-mobile li a:hover {
+  background-color: #f8f9fa !important;
+  color: #5f3dc4 !important; /* Chữ chuyển tím khi chọn */
+}
+
+.submenu-mobile li a.active {
+  background-color: #e9ecef !important; /* Màu nền hơi tối hơn một chút để nhận biết */
+  color: #5f3dc4 !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.menu-link-style {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  height: 30px !important;
+  padding: 0 20px !important;
+  border-radius: 10px !important;
+  text-decoration: none !important;
+  color: #5f3dc4 !important;
+  font-weight: 500 !important;
+  transition: all 0.2s;
+  cursor: pointer;
+  box-sizing: border-box; /* Rất quan trọng để không bị tràn khung */
+}
+
+/* Hiệu ứng active (nền Gradient) */
+.menu-link-style.active {
+  background: linear-gradient(45deg, #ff6b6b, #845ef7) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.menu-link-style li active {
+  background: linear-gradient(45deg, #ff6b6b, #845ef7) !important;
+  color: white !important;
+  border: none !important;
+}
+
+body.menu-open {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* =================================================== */
+/* --- CẤU HÌNH TÌM KIẾM CHO MOBILE --- */
+/* =================================================== */
+
+/* Mặc định ẩn trên Desktop */
+.search-container-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Khung bao ngoài */
+  .search-container-mobile {
+    display: flex;
+    align-items: center;
+    margin-right: 5px;
+    margin-left: auto;
+  }
+
+  .search-wrapper-mobile {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input-mobile {
+    width: 90px;
+    padding: 6px 30px 6px 10px; /* Tăng padding-right để dành chỗ cho icon */
+    border: 1px solid #5f3dc4;
+    border-radius: 20px;
+    outline: none;
+    font-size: 13px;
+    background-color: white;
+    box-sizing: border-box;
+  }
+
+  /* Nút icon bấm được */
+  .search-icon-btn-mobile {
+    position: absolute;
+    right: 8px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    z-index: 2; /* Đảm bảo nằm trên input */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="%235f3dc4" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .search-icon-btn-mobile:hover {
+    transform: scale(1.2);
+}
+
+  .search-input-mobile:focus {
+    width: 120px;
+    border-color: #5f3dc4;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 1. Footer Container: Chuyển thành 1 cột */
+  .footer-container {
+    grid-template-columns: 1fr; 
+    gap: 30px;
+    padding: 0 20px;
+  }
+
+  /* 2. Căn chỉnh các cột trong footer */
+  .footer-column {
+    align-items: flex-start; /* Ép nội dung căn trái trên mobile */
+    text-align: left;
+  }
+
+  .footer-column h3,
+  .footer-column p, 
+  .footer-column ul {
+    text-align: left;
+    width: 100%;
+    max-width: 100%; /* Cho phép chiếm hết chiều rộng màn hình */
+  }
+
+  /* 3. Phần logo và hotline */
+  .footer-logo-section {
+    margin-bottom: 30px;
+  }
+
+  .hotline-flash {
+    font-size: 32px; /* Giảm size một chút để không bị tràn màn hình */
+  }
+
+  /* 4. Bản đồ và Bản quyền */
+  .footer-map-section {
+    margin: 30px auto;
+  }
+
+  .footer-bottom {
+    text-align: center; /* Thường bản quyền để căn giữa sẽ đẹp hơn trên mobile */
+    padding-bottom: 20px;
+  }
+
+  /* 5. Đảm bảo phần tử cha giữ layout */
+  .site-footer {
+    padding: 30px 0 10px 0;
+  }
+}

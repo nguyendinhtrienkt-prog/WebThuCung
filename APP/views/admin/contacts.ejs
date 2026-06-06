@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý liên hệ</title>
+
+    <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <img src="/public/Logo.png" alt="Pet Care Logo" class="brand-logo">
+            <div class="brand-title">
+                <span class="brand-sub">Admin Dashboard</span>
+            </div>
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <a href="/admin">Bảng điều khiển</a>
+            </li>
+
+            <li>
+                <a href="/admin/users">Người dùng</a>
+            </li>
+
+            <li>
+                <a href="/admin/bookings">Lịch đặt</a>
+            </li>
+
+            <li class="active">
+                <a href="/admin/contacts">Liên hệ</a>
+            </li>
+
+            <li>
+                <a href="/admin/logout">Đăng xuất</a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h2>Quản lý liên hệ khách hàng</h2>
+                <p class="page-subtitle">Tiếp nhận và xử lý mọi yêu cầu nhanh chóng.</p>
+            </div>
+
+            <div class="admin-user">
+                Xin chào,
+                <strong><%= (user && user.username) ? user.username : 'Khách' %></strong>
+            </div>
+
+        </div>
+
+        <div class="info-panel">
+            <h3>Luồng xử lý liên hệ</h3>
+            <p>Hiển thị chi tiết thông tin khách hàng giúp bạn phản hồi chính xác và nhanh chóng, cải thiện trải nghiệm dịch vụ.</p>
+        </div>
+
+        <div class="info-panel">
+            <h3>Chú ý liên hệ</h3>
+            <p>Phản hồi khách hàng nhanh sẽ giúp nâng cao hình ảnh dịch vụ. Xóa các liên hệ đã xử lý để giữ bảng thông tin sạch và dễ quản lý.</p>
+        </div>
+
+        <div class="table-container">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Họ tên</th>
+                        <th>SĐT</th>
+                        <th>Email</th>
+                        <th>Tiêu đề</th>
+                        <th>Nội dung</th>
+                        <th>Ngày gửi</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                <% if(contacts.length > 0){ %>
+                    <% contacts.forEach(item => { %>
+                    <tr>
+                        <td data-label="ID"><%= item.id %></td>
+                        <td data-label="Họ tên"><strong><%= item.name %></strong></td>
+                        <td data-label="SĐT"><%= item.phone %></td>
+                        <td data-label="Email"><%= item.email %></td>
+                        <td data-label="Tiêu đề"><%= item.title %></td>
+                        <td data-label="Nội dung" class="message-cell"><%= item.message %></td>
+                        <td data-label="Ngày gửi"><%= item.created_at %></td>
+                        <td data-label="Thao tác">
+                            <a href="/admin/contacts/delete/<%= item.id %>" class="btn btn-danger" onclick="return confirm('Bạn có chắc muốn xóa liên hệ này?')">Xóa</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="8" class="text-center">Chưa có liên hệ nào</td>
+                    </tr>
+                <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

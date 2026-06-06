@@ -1,0 +1,144 @@
+/* DatLich.css - Giao diện chi tiết */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px); /* Hiệu ứng làm mờ nền */
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 25px;
+  width: 500px;
+  height: auto;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.3s;
+}
+
+.close-btn:hover {
+  color: #ff6b6b;
+}
+
+.modal-content h2 {
+  color: #5f3dc4;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.modal-content p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.modal-content input, 
+.modal-content textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+  box-sizing: border-box; /* Quan trọng để không bị tràn khung */
+}
+
+.modal-content input:focus, 
+.modal-content textarea:focus {
+  border-color: #ff6b6b;
+}
+
+.modal-content textarea {
+  height: 100px;
+  resize: none;
+}
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(45deg, #ff6b6b, #845ef7);
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: transform 0.2s;
+}
+
+.submit-btn:hover {
+  transform: scale(1.02);
+}
+
+input::placeholder {
+  color: #999;
+}
+
+.modal-content label {
+  display: block;
+  text-align: left;
+  margin-left: 5px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* --- Tối ưu cho Mobile (max-width: 768px) --- */
+@media (max-width: 768px) {
+  /* 1. Đảm bảo modal không bị tràn màn hình */
+  .modal-content {
+    width: 90% !important; /* Ép buộc rộng 90% màn hình */
+    max-width: 350px !important; /* Giới hạn độ rộng tối đa */
+    padding: 20px !important;    /* Giảm khoảng cách bên trong */
+    margin: 10px;               /* Tạo khoảng hở với mép màn hình */
+  }
+
+  /* 2. Giảm kích thước chữ tiêu đề để không bị vỡ dòng */
+  .modal-content h2 {
+    font-size: 20px !important;
+    margin-bottom: 5px;
+  }
+
+  /* 3. Làm các ô nhập liệu nhỏ gọn hơn */
+  .modal-content input, 
+  .modal-content textarea {
+    padding: 10px !important;
+    margin: 6px 0 !important;
+    font-size: 14px !important;
+  }
+
+  /* 4. Thu nhỏ nút bấm một chút */
+  .submit-btn {
+    padding: 12px !important;
+    font-size: 16px !important;
+  }
+}

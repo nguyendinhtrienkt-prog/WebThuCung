@@ -1,0 +1,54 @@
+.policyN-content {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+  line-height: 1.6;
+  color: #444;
+}
+
+.policyN-content h1 {
+  text-align: center;
+  color: #2d3436;
+  margin-bottom: 25px;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.introN-text {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.policyN-content h3 {
+  color: #d63384;
+  margin-top: 25px;
+}
+
+.policyN-content ul {
+  padding-left: 20px;
+  text-align: left;
+}
+
+.policyN-content li {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .policyN-content {
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+
+  .policyN-content h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .introN-text {
+    font-size: 1rem;
+  }
+
+  .policyN-content ul {
+    padding-left: 15px;
+  }
+}

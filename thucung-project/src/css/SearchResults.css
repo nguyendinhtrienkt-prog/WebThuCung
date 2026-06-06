@@ -1,0 +1,66 @@
+/* Container chính của trang tìm kiếm */
+.search-results-page {
+  width: 100%;
+  background-color: #ffffff;
+  padding-bottom: 60px;
+}
+
+/* Khối thông báo trống */
+.search-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.search-empty-state h2 {
+  color: #5f3dc4;
+  margin-bottom: 10px;
+}
+
+.search-empty-state p {
+  color: #666;
+  max-width: 500px;
+  margin: 10px auto;
+  line-height: 1.5;
+}
+
+/* Nút về trang chủ */
+.back-home-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 25px;
+  background: #5f3dc4;
+  color: white !important;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.back-home-btn:hover {
+  background: #4a2ea3;
+}
+
+/* Tối ưu hóa cho thiết bị di động */
+@media (max-width: 768px) {
+  .search-empty-state {
+    margin-top: 10px;
+    padding: 0 15px;
+  }
+
+  .search-empty-state h2 {
+    font-size: 1.25rem; /* Giảm kích thước tiêu đề trên mobile */
+  }
+
+  .search-empty-state p {
+    font-size: 0.9rem; /* Giảm kích thước đoạn văn cho dễ đọc */
+    max-width: 100%;
+  }
+
+  .back-home-btn {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    margin-top: 15px;
+  }
+}

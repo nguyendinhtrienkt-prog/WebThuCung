@@ -1,0 +1,110 @@
+.petshipping-content {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+.petshipping-content h1 {
+  text-align: center;
+  color: #2d3436;
+  margin-bottom: 25px;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.petshipping-banner img {
+  width: 95%;
+  border-radius: 15px;
+  margin: 20px auto;
+  display: block;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.reason-item {
+  margin-top: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed #ddd;
+}
+
+.reason-item h4 {
+  color: #5f3dc4;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.petshipping-footer {
+  margin-top: 30px;
+  padding: 20px;
+  background: #fdf6ff;
+  border-radius: 10px;
+  border-left: 5px solid #5f3dc4;
+}
+
+.petshipping-footer h3 {
+  color: #5f3dc4;
+  margin-top: 0;
+}
+
+.petshipping-footer ul {
+  list-style: square;
+  padding-left: 20px;
+  margin-top: 15px;
+}
+
+.petshipping-footer li {
+  margin-bottom: 8px;
+}
+
+.contact-section {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 10px;
+}
+
+.contact-section h3 {
+  color: #5f3dc4;
+  margin-top: 0;
+}
+
+.petshipping-content,
+.reason-item,
+.petshipping-footer,
+.contact-section {
+  text-align: left;
+}
+
+@media (max-width: 576px) {
+  .petshipping-content {
+    padding: 10px;
+  }
+  
+  .petshipping-content h1 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .reason-item h4 {
+    font-size: 16px;
+  }
+  
+  .petshipping-footer h3,
+  .contact-section h3 {
+    font-size: 18px;
+  }
+  
+  .petshipping-content p,
+  .petshipping-footer li,
+  .contact-section p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .petshipping-banner img {
+    width: 100%;
+    border-radius: 10px;
+  }
+}

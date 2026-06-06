@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập quản trị</title>
+
+    <link rel="stylesheet" href="/public/css/admin.css">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="login-brand">
+                <img src="/public/Logo.png" alt="Pet Care Logo" class="login-logo">
+                <div class="login-header">
+                    <h1>Pet Care Admin</h1>
+                    <p>Đăng nhập để quản lý dịch vụ, lịch đặt và liên hệ khách hàng.</p>
+                </div>
+            </div>
+
+            <% if(typeof error !== 'undefined') { %>
+                <div class="alert-error">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/admin/login" method="POST">
+
+                <div class="form-group">
+                    <label>Tài khoản</label>
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Nhập tài khoản admin"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Nhập mật khẩu"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Đăng nhập
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

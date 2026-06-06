@@ -1,0 +1,91 @@
+.hotelC-content {
+  max-width: 900px;
+  margin: 20px auto;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #333;
+  padding: 0 15px;
+}
+
+.hotelC-content h1 {
+  text-align: center;
+  color: #2d3436;
+  margin-bottom: 25px;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.hotelC-intro {
+  margin-bottom: 30px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.hotelC-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.hotelC-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  background: white;
+}
+
+.hotelC-table th {
+  background-color: #5f3dc4;
+  color: white;
+  padding: 15px;
+  font-weight: 600;
+  border: 1px solid #eee;
+}
+
+.hotelC-table td {
+  padding: 12px;
+  border: 1px solid #eee;
+}
+
+.hotelC-table tr:nth-child(even) {
+  background-color: #fcfcfc;
+}
+
+.hotelC-services {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 5px solid #5f3dc4;
+}
+
+.hotelC-services h3 {
+  margin-top: 0;
+  color: #5f3dc4;
+}
+
+.hotelC-services ul {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+@media (max-width: 576px) {
+  .hotelC-table th, .hotelC-table td {
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+
+  .hotelC-services {
+    padding: 15px;
+    margin-top: 20px;
+  }
+
+  .hotelC-services h3 {
+    font-size: 16px;
+  }
+
+  .hotelC-services ul {
+    padding-left: 15px;
+    font-size: 13px;
+  }
+}

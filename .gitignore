@@ -1,0 +1,6 @@
+APP/node_modules/
+APP/.env
+
+thucung-project/node_modules/
+thucung-project/.env
+thucung-project/dist/

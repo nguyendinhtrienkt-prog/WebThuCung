@@ -1,0 +1,137 @@
+.comboC-content {
+  max-width: 900px;
+  margin: 20px auto;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #333;
+}
+
+.comboC-content h1 {
+  text-align: center;
+  color: #2d3436;
+  margin-bottom: 25px;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.comboC-banner-gallery {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.comboC-banner-gallery img {
+  width: 75%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.comboC-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.comboC-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  background: white;
+}
+
+.comboC-table th {
+  background-color: #5f3dc4;
+  color: white;
+  padding: 15px;
+  font-weight: 600;
+}
+
+.comboC-table td {
+  padding: 12px;
+  border: 1px solid #eee;
+}
+
+.comboC-table tr:nth-child(even) {
+  background-color: #fcfcfc;
+}
+
+.termsC-section {
+  background-color: #fbe1e1;
+  padding: 25px;
+  border-radius: 10px;
+  border-left: 5px solid #ff7eb3;
+}
+
+.termsC-section h3 {
+  color: #5f3dc4;
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #ff7eb3;
+  display: inline-block;
+}
+
+.termsC-section ul {
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+
+.termsC-section li {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+  list-style: none;
+  text-align: left;
+}
+
+.termsC-section li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #5f3dc4;
+  font-weight: bold;
+}
+
+.familyC-discount {
+  background-color: #ffeef4;
+  padding: 15px;
+  border-radius: 5px;
+  color: #d63384;
+  font-weight: 500;
+}
+
+.familyC-discount p {
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .comboC-content { 
+    padding: 15px; 
+    max-width: 100%;
+  }
+  
+  .comboC-banner-gallery {
+    flex-direction: column; 
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .comboC-banner-gallery img {
+    width: 90%;
+    margin-bottom: 0;
+  }
+  
+  .comboC-table th, .comboC-table td {
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+
+  .comboC-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
